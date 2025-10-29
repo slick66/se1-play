@@ -16,13 +16,13 @@
 module se1.play {
 
     /*
-     * Make package {@code application} accessible to other modules at compile
-     * and runtime (use <i>open</i> for compile-time access only).
+     * External module required by this module (JUnit-5 module for JUnit testing).
      */
-    exports application;
+    requires org.junit.jupiter.api;     // <-- remove comment
+
 
     /* Open package to JUnit test runner. */
-    opens application;
+    //opens application;
 
     /*
      * External module required by this module (JUnit-5 module for JUnit testing).

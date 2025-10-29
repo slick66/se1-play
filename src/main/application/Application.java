@@ -1,4 +1,4 @@
-package application;
+package src.main.application; //geändert vorher package application;
 
 import java.util.Arrays;
 

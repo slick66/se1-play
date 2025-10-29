@@ -5,7 +5,7 @@
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>
  */
-package application;
+package src.main.application; //geändert vorher package application;
 
 
 /**
