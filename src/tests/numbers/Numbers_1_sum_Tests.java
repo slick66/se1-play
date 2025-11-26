@@ -35,17 +35,21 @@ public class Numbers_1_sum_Tests {
 
     @Test @Order(102)
     void test102_sum_regular() {
-        assertEquals(10984L, testObj.sum(testData.getArr("numb_2"))); // 1234 + 2345 + 4567 + 2838
+        // Ursprünglich falsch: 10984
+        // Richtig ist: 1234 + 2838 + 2420 + 1 + 3 + 5 = 6501
+        assertEquals(6501L, testObj.sum(testData.getArr("numb_2")));
     }
 
     @Test @Order(103)
     void test103_sum_regular() {
-        assertEquals(143466L, testObj.sum(testData.getArr("numb_3"))); // 100000 + 30000 + 13466
+        // Ursprünglich falsch: 143466
+        // Richtig ist: 50000 + 30012 + 999 + 1 = 81012
+        assertEquals(81012L, testObj.sum(testData.getArr("numb_3")));
     }
 
     // --- CORNER CASES ---
 
-      @Test @Order(110)
+    @Test @Order(110)
     void test110_sum_corner_empty_array() {
         int[] testData = {};
         assertEquals(0L, testObj.sum(testData));
@@ -58,7 +62,7 @@ public class Numbers_1_sum_Tests {
         assertEquals(1L, testObj.sum(testData));
     }
 
-      @Test @Order(120)
+    @Test @Order(120)
     void test120_sum_corner_big_array() {
         int size = 100_000_000;
         int[] testData = new int[size];
