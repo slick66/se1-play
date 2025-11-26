@@ -2,7 +2,6 @@ package application;
 
 import numbers.Numbers;
 
-
 /**
  * Application class with a {@code main()} - function that parses command line
  * arguments.
@@ -21,10 +20,10 @@ public class Application {
         var greeting = String.format(module==null? "%s, se1-play" : "%s, %s (modular)", "Hello", module);
         System.out.println(greeting);
 
-        // Arrays.stream(args)
+        // java.util.Arrays.stream(args)
         //     .map(arg -> String.format(" - arg: %s", arg))
         //     .forEach(System.out::println);
-
+        // 
         Numbers numbers = Numbers.getInstance();
         Runner runner = Numbers.createRunner(numbers);
         runner.run(args);
