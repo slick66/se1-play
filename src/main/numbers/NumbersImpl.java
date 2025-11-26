@@ -74,24 +74,26 @@ public long sum_positive_even_numbers(int[] numbers) {
 
     // Aufgabe 7
     @Override
-    public Set<Pair> findSums(int[] numbers, int sum) {
-        if (numbers == null)
-            throw new IllegalArgumentException("illegal argument: null");
+public Set<Pair> findSums(int[] numbers, int sum) {
+    if (numbers == null)
+        throw new IllegalArgumentException("illegal argument: null");
 
-        Set<Pair> result = new HashSet<>();
-        Set<Integer> seen = new HashSet<>();
+    Set<Pair> result = new HashSet<>();
+    Set<Integer> seen = new HashSet<>();
 
-        for (int num : numbers) {
-            int other = sum - num;
-            if (seen.contains(other)) {
-                int a = Math.min(num, other);
-                int b = Math.max(num, other);
-                result.add(new Pair(a, b));
-            }
-            seen.add(num);
+    for (int num : numbers) {
+        int other = sum - num;
+        if (seen.contains(other)) {
+            int a = Math.min(num, other);
+            int b = Math.max(num, other);
+            result.add(new Pair(a, b));
         }
+        seen.add(num);
+    }
 
-        return result;
+    return result;
+
+
     }
 
     // Aufgabe 8
