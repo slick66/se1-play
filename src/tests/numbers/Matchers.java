@@ -3,12 +3,6 @@ package numbers;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import numbers.Numbers.Pair;
-
-
-/**
- * Hamcrest matcher and other helper functions.
- */
 public class Matchers {
 
     /**
@@ -24,21 +18,22 @@ public class Matchers {
      * Matcher für Paare (a,b) aus int[][] gegen Collection<Pair>,
      * behandelt (a,b) und (b,a) als gleich, zählt Duplikate korrekt.
      */
-    public static boolean matchIgnoreOrder(int[][] expected, Collection<Pair> actual) {
-        // Normalisiere erwartete Paare (a,b) → (min, max)
+    public static boolean matchIgnoreOrder(int[][] expected, Collection<Numbers.Pair> actual) {
         List<List<Integer>> expectedPairs = Arrays.stream(expected)
             .filter(arr -> arr != null && arr.length == 2)
             .map(arr -> normalizePair(arr[0], arr[1]))
-            .collect(Collectors.toCollection(ArrayList::new));
+            .collect(Collectors.toList());
 
-        // Normalisiere tatsächliche Paare aus Collection<Pair>
         List<List<Integer>> actualPairs = actual.stream()
             .map(p -> normalizePair(p.a(), p.b()))
-            .collect(Collectors.toCollection(ArrayList::new));
+            .collect(Collectors.toList());
 
-        // Beide Listen müssen die gleiche Größe und gleiche Inhalte (inkl. Duplikate) haben
-        Collections.sort(expectedPairs, Comparator.comparingInt((List<Integer> l) -> l.get(0)).thenComparingInt(l -> l.get(1)));
-        Collections.sort(actualPairs, Comparator.comparingInt((List<Integer> l) -> l.get(0)).thenComparingInt(l -> l.get(1)));
+        Comparator<List<Integer>> cmp = Comparator
+            .comparing((List<Integer> l) -> l.get(0))
+            .thenComparing(l -> l.get(1));
+
+        expectedPairs.sort(cmp);
+        actualPairs.sort(cmp);
 
         return expectedPairs.equals(actualPairs);
     }
@@ -47,30 +42,15 @@ public class Matchers {
      * Matcher für 2D-int-Arrays gegen Set von Sets.
      */
     public static boolean matchIgnoreOrder(int[][] expected, Set<Set<Integer>> actual) {
-        List<List<Integer>> exp = Arrays.stream(expected)
-            .map(arr -> Arrays.stream(arr).boxed().collect(Collectors.toList()))
-            .collect(Collectors.toList());
+        if (expected == null || actual == null) return false;
 
-        boolean result = exp.size() == actual.size();
-        if (result) {
-            for (Set<Integer> act : actual) {
-                boolean found = false;
-                for (int i = 0; !found && i < exp.size(); i++) {
-                    List<Integer> ex = exp.get(i);
-                    found = act.size() == ex.size()
-                        && act.containsAll(ex)
-                        && ex.containsAll(act);
-                }
-                result = result && found;
-            }
-        }
-        return result;
+        Set<Set<Integer>> expectedSets = Arrays.stream(expected)
+            .map(arr -> Arrays.stream(arr).boxed().collect(Collectors.toSet()))
+            .collect(Collectors.toSet());
+
+        return expectedSets.equals(actual);
     }
 
-    /**
-     * Hilfsfunktion, um ein Paar (a,b) in normalisierter Reihenfolge zurückzugeben.
-     * z. B. (5,1) → [1,5], (3,3) → [3,3]
-     */
     private static List<Integer> normalizePair(int a, int b) {
         return a <= b ? List.of(a, b) : List.of(b, a);
     }
