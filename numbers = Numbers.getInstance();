@@ -1,0 +1,38 @@
+[1mdiff --git a/src/main/application/Application.java b/src/main/application/Application.java[m
+[1mindex 7bea5a3..cdc46a2 100644[m
+[1m--- a/src/main/application/Application.java[m
+[1m+++ b/src/main/application/Application.java[m
+[36m@@ -1,11 +1,12 @@[m
+[31m-package src.main.application; //geändert vorher package application;[m
+[32m+[m[32mpackage application;[m
+[32m+[m
+[32m+[m[32mimport numbers.Numbers;[m
+ [m
+[31m-import java.util.Arrays;[m
+ [m
+ /**[m
+  * Application class with a {@code main()} - function that parses command line[m
+  * arguments.[m
+[31m- *[m
+[32m+[m[32m *[m[41m [m
+  * @version <code style=color:green>{@value application.package_info#Version}</code>[m
+  * @author <code style=color:blue>{@value application.package_info#Author}</code>[m
+  */[m
+[36m@@ -20,8 +21,12 @@[m [mpublic class Application {[m
+         var greeting = String.format(module==null? "%s, se1-play" : "%s, %s (modular)", "Hello", module);[m
+         System.out.println(greeting);[m
+ [m
+[31m-        Arrays.stream(args)[m
+[31m-            .map(arg -> String.format(" - arg: %s", arg))[m
+[31m-            .forEach(System.out::println);[m
+[32m+[m[32m        // Arrays.stream(args)[m
+[32m+[m[32m        //     .map(arg -> String.format(" - arg: %s", arg))[m
+[32m+[m[32m        //     .forEach(System.out::println);[m
+[32m+[m
+[32m+[m[32m        Numbers numbers = Numbers.getInstance();[m
+[32m+[m[32m        Runner runner = Numbers.createRunner(numbers);[m
+[32m+[m[32m        runner.run(args);[m
+     }[m
+[31m-}[m
+\ No newline at end of file[m
+[32m+[m[32m}[m
