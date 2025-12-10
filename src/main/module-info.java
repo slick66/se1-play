@@ -26,7 +26,7 @@ module se1_play {
 
     /* Open package to JUnit test runner and Javadoc compiler. */
     opens application;
-    opens numbers;
+    opens streams;
 
     /*
      * External module required by this module (JUnit-5 module for JUnit testing).
