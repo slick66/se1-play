@@ -1,11 +1,15 @@
 package application;
 
+<<<<<<< HEAD
 import streams.Streams;
+=======
+import numbers.Numbers;
+>>>>>>> b1-numbers
 
 /**
  * Application class with a {@code main()} - function that parses command line
  * arguments.
- *
+ * 
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>
  */
@@ -24,8 +28,13 @@ public class Application {
         //     .map(arg -> String.format(" - arg: %s", arg))
         //     .forEach(System.out::println);
         // 
+<<<<<<< HEAD
         Streams streams = Streams.getInstance();
         Runner runner = Streams.createRunner(streams);
+=======
+        Numbers numbers = Numbers.getInstance();
+        Runner runner = Numbers.createRunner(numbers);
+>>>>>>> b1-numbers
         runner.run(args);
     }
 }
