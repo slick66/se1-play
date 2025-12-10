@@ -1,40 +1,29 @@
 package application;
 
-<<<<<<< HEAD
-import streams.Streams;
-=======
 import numbers.Numbers;
->>>>>>> b1-numbers
+import streams.Streams;
+import java.util.Arrays;
+import java.util.Queue;
+import java.util.LinkedList;
 
-/**
- * Application class with a {@code main()} - function that parses command line
- * arguments.
- * 
- * @version <code style=color:green>{@value application.package_info#Version}</code>
- * @author <code style=color:blue>{@value application.package_info#Author}</code>
- */
 public class Application {
+    private static final Numbers numbers = Numbers.getInstance();
+    private static final Streams streams = Streams.getInstance();
 
-    /**
-     * {@code main()} - function as entry point for the Java VM.
-     * @param args arguments passed from the command line
-     */
     public static void main(String[] args) {
-        var module = Application.class.getModule().getName();
-        var greeting = String.format(module==null? "%s, se1-play" : "%s, %s (modular)", "Hello", module);
-        System.out.println(greeting);
+        Runner numbersRunner = Numbers.createRunner(numbers);
+        Runner streamsRunner = Streams.createRunner(streams);
 
-        // java.util.Arrays.stream(args)
-        //     .map(arg -> String.format(" - arg: %s", arg))
-        //     .forEach(System.out::println);
-        // 
-<<<<<<< HEAD
-        Streams streams = Streams.getInstance();
-        Runner runner = Streams.createRunner(streams);
-=======
-        Numbers numbers = Numbers.getInstance();
-        Runner runner = Numbers.createRunner(numbers);
->>>>>>> b1-numbers
-        runner.run(args);
+        Queue<String> commands = new LinkedList<>(Arrays.asList(args));
+        if (commands.isEmpty()) {
+            commands.addAll(List.of(
+                "findAllSums", "numb_3", "sum=1000",
+                "tenSortedEvenRandomNumbers"
+            ));
+        }
+
+        System.out.println("Hello, se1-play");
+        numbersRunner.run(commands.toArray(new String[0]));
+        streamsRunner.run(commands.toArray(new String[0]));
     }
 }
